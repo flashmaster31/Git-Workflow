@@ -1,0 +1,5 @@
+./gitlab-backups
+./gitlab-data
+./gitlab-runner
+./registry-certs
+./trusted-certs

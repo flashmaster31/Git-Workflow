@@ -1,0 +1,44 @@
+version: '3.6'
+services:
+  gitlab_core:
+    image: 'gitlab/gitlab-ce:latest'
+    container_name: gitlab_core
+    restart: on-failure
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://my-local-gitlab.local'
+        gitlab_rails['gitlab_shell_ssh_port'] = 22
+        nginx['listen_port'] = 80
+        nginx['listen_https'] = false
+        gitlab_rails['smtp_enable'] = false
+        registry_nginx['enable'] = true
+        gitlab_rails['registry_enabled'] = false
+        gitlab_rails['listen_https'] = false
+    volumes:
+      - './gitlab-data/config:/etc/gitlab'
+      - './gitlab-data/data:/var/opt/gitlab'
+      - './gitlab-data/logs:/var/logs/gitlab'
+      - './gitlab-backups/backup:/var/opt/gitlab/backups'
+      - './trusted-certs:/etc/gitlab/trusted-certs'
+      - './registry-certs:/etc/gitlab/registry-certs'
+    ports:
+      - '443:443'
+      - '80:80'
+      - '322:22'
+    networks:
+      gitlab_internal:
+        aliases:
+          - my-local-gitlab.local
+  runner:
+    restart: on-failure
+    image: gitlab/gitlab-runner:latest
+    volumes:
+      - './runner/config/config.toml:/etc/gitlab-runner/config.toml'
+      - './registry-certs:/etc/gitlab-runner/registry/'
+      -  '/etc/docker/certs.d:/etc/docker/certs.d:ro'
+      - '/var/run/docker.sock:/var/run/docker.sock'
+    networks:
+      - gitlab_internal
+networks:
+  gitlab_internal:
+    driver: bridge
