@@ -1,0 +1,18 @@
+stages:
+  - first stage
+  - second stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - ls -la
+    - touch test.txt
+
+my_second_job:
+  image: alpine:latest
+  stage: second stage
+  dependencies:
+    - my_first_job
+  script:
+    - ls -la

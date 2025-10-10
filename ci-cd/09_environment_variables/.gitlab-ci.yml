@@ -1,0 +1,13 @@
+stages:
+  - first stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - echo $EXAMPLE_VAR
+    - echo $EXAMPLE_VAR > pipe.txt
+    - cat pipe.txt
+    - echo $EXAMPLE_VAR_2 >> pipe.txt
+    - cat pipe.txt
+    - export -p

@@ -1,0 +1,47 @@
+#!/bin/bash
+
+MSG_FILE=$1
+MSG=$(cat "$MSG_FILE")
+
+# erlaubte Typen
+TYPES="TASK|BUGFIX|SECURITY|FEATURE|CHORE|CLEANUP"
+ISSUE_TYPES="ISSUE|TICKET|RELATED"
+
+# imperativ erlaubte Verben für Headline
+IMPERATIVE_VERBS="Add|Fix|Update|Remove|Refactor|Improve|Change|Delete|Create"
+
+# ---- 1. Teile die Commit Message in Zeilen ----
+HEADLINE=$(echo "$MSG" | sed -n '1p')
+BODY=$(echo "$MSG" | sed -n '2,$p' | sed '$d')
+ISSUE_LINE=$(echo "$MSG" | tail -n1)
+
+# ---- 2. Prüfe Headline ----
+if ! [[ "$HEADLINE" =~ ^\[($TYPES)\]:\ ([A-Z][a-z]+.*) ]]; then
+  echo "❌ Headline entspricht nicht dem Format '[TYPE]: HEADLINE'"
+  exit 1
+fi
+
+# ---- 2a. Prüfe imperatives Verb ----
+HEADLINE_TEXT=$(echo "$HEADLINE" | sed -E "s/^\[($TYPES)\]: //")
+FIRST_WORD=$(echo "$HEADLINE_TEXT" | awk '{print $1}')
+if ! [[ "$FIRST_WORD" =~ ^($IMPERATIVE_VERBS)$ ]]; then
+  echo "❌ Headline muss mit einem imperativen Verb beginnen: $IMPERATIVE_VERBS"
+  exit 1
+fi
+
+# ---- 3. Prüfe Issue-Zeile ----
+if ! [[ "$ISSUE_LINE" =~ ^\[($ISSUE_TYPES)\]:\ #[A-Za-z0-9-]+$ ]]; then
+  echo "❌ Issue-Zeile entspricht nicht dem Format '[ISSUE_TYPE]: #ISSUE_NUMBER'"
+  exit 1
+fi
+
+# ---- 4. Prüfe Body ----
+# mindestens 10 Zeichen Body
+BODY_STRIPPED=$(echo "$BODY" | tr -d '\n\r')
+if [ ${#BODY_STRIPPED} -lt 10 ]; then
+  echo "❌ Body der Commit Message muss mindestens 10 Zeichen enthalten"
+  exit 1
+fi
+
+# alles passt
+exit 0

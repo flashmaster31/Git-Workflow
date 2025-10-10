@@ -1,0 +1,32 @@
+stages:
+  - first stage
+  - second stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - ls -la
+    - touch include-artifact.txt
+    - touch exclude-artifact.txt
+  artifacts:
+    name: Example Artifact
+    paths:
+      - include-artifact.txt
+    exclude:
+      - exclude-artifact.txt
+    expire_in: 60 sec
+    expose_as: 'Example Artifact 1'
+    access: all
+
+my_second_job:
+  image: alpine:latest
+  stage: second stage
+  dependencies:
+    - my_first_job
+  script:
+    - ls -la
+  artifacts:
+    name: Example Artifact
+    untracked: true
+    expire_in: 60 sec

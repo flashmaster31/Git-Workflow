@@ -1,0 +1,5 @@
+stages:
+  - first stage
+
+include:
+  - local: 'sub-path/my.yaml'

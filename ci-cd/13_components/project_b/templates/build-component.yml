@@ -1,0 +1,10 @@
+spec:
+  inputs:
+    stage:
+      default: build
+---
+build_component:
+  stage: $[[ inputs.stage ]]
+  image: alpine:latest
+  script:
+    - echo "Building project"

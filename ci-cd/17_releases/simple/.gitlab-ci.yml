@@ -1,0 +1,11 @@
+stages:
+  - first stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  only:
+    - tags
+  release:
+    tag_name: v1.0.0
+    description: "Initial release"

@@ -1,0 +1,26 @@
+variables:
+  PROJECT1_PIPELINE_NAME: 'Default pipeline name'
+
+workflow:
+  name: '$PROJECT1_PIPELINE_NAME'
+  rules:
+    - if: '$CI_COMMIT_REF_NAME =~ /^feature\//'
+      variables:
+        PROJECT1_PIPELINE_NAME: 'Feature Pipeline for Project: $CI_PROJECT_NAME'
+    - if: '$CI_COMMIT_REF_NAME =~ /^hotfix\//'
+      variables:
+        PROJECT1_PIPELINE_NAME: 'HOTFIX: $CI_COMMIT_MESSAGE'
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH  # For default branch pipelines, use the default name
+stages:
+  - first stage
+  - second stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - ls -la
+    - touch test.txt
+  artifacts:
+    paths:
+      - test.txt

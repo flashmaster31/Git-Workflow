@@ -1,0 +1,8 @@
+stages:
+  - first stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - ls -la

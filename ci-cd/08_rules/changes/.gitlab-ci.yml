@@ -1,0 +1,18 @@
+stages:
+  - first stage
+  - second stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - ls -la
+
+my_second_job:
+  image: alpine:latest
+  stage: second stage
+  script:
+    - cat example.txt
+  rules:
+    - changes:
+        - example.txt

@@ -1,0 +1,8 @@
+stages:
+  - trigger_child
+
+trigger_child_pipeline:
+  stage: trigger_child
+  trigger:
+    include: child-pipeline.yml
+    strategy: depend

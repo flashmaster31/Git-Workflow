@@ -1,0 +1,20 @@
+stages:
+  - first_stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first_stage
+  before_script:
+    - touch test.txt
+  script:
+    - echo "Child Pipeline: my_first_job"
+    - ls -la
+
+my_second_job:
+  image: alpine:latest
+  stage: first_stage
+  before_script:
+    - touch test.txt
+  script:
+    - echo "Child Pipeline: my_second_job"
+    - ls -la

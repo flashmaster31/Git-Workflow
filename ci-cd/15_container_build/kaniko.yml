@@ -1,0 +1,21 @@
+container_build:
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  stage: "container build and registry push"
+  dependencies:
+    - composer_build
+    - sitepackage_build
+  only:
+    - master
+    - main
+  script:
+    - |
+      mkdir -p /kaniko/.docker
+      echo $HARBOR_LOGIN > /kaniko/.docker/config.json
+      echo -e "$HARBOR_CA_CERTIFICATE" >> /kaniko/ssl/certs/additional-ca-cert-bundle.crt
+    - >-
+      /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "container/php/Dockerfile"
+      --destination "${IMAGE_PHP_REPOSITORY}"

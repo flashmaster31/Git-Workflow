@@ -1,0 +1,24 @@
+stages:
+  - first stage
+  - second stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  before_script:
+    - touch test.txt
+  script:
+    - ls -la
+
+my_second_job:
+  stage: second stage
+  image: python:3.11
+  secrets:
+    DATABASE_PASSWORD:
+      vault:
+        engine: kv-v2
+        path: secret/data/myapp
+        field: database_password
+  script:
+    - echo "Datenbank-Passwort: $DATABASE_PASSWORD"
+    - python deploy.py --db-pass "$DATABASE_PASSWORD"

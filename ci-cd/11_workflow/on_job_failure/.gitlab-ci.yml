@@ -1,0 +1,38 @@
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
+stages:
+  - first stage
+  - second stage
+  - third stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  before_script:
+    - touch test.txt
+  script:
+    - ls -la
+    - sleep 60
+
+my_second_job:
+  image: alpine:latest
+  stage: second stage
+  script:
+    - echo "Can be canceled."
+  interruptible: true
+
+my_third_job:
+  image: alpine:latest
+  stage: second stage
+  script:
+    - echo "Can not be canceled."
+    - sleep 60
+
+my_fourth_job:
+  image: alpine:latest
+  stage: third stage
+  script:
+    - echo "Because step-2 can not be canceled, this step can never be canceled, even though it's set as interruptible."
+  interruptible: true

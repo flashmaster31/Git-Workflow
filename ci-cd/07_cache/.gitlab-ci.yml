@@ -1,0 +1,36 @@
+stages:
+  - first stage
+  - second stage
+  - third stage
+
+push_only:
+  image: alpine:latest
+  stage: first stage
+  before_script:
+    - touch my-file-in-cache.txt
+  script:
+    - ls -la
+  cache:
+    untracked: true
+    key: cache-training
+    unprotect: false
+    policy: push
+
+pull_only:
+  image: alpine:latest
+  stage: second stage
+  script:
+    - ls -la
+  cache:
+    key: cache-training
+    policy: pull
+    untracked: false
+
+pull_push:
+  image: alpine:latest
+  stage: third stage
+  script:
+    - touch file.txt
+  cache:
+    key: cache-training
+    untracked: true

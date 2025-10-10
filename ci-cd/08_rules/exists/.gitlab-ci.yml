@@ -1,0 +1,12 @@
+stages:
+  - first stage
+
+my_first_job:
+  image: alpine:latest
+  stage: first stage
+  script:
+    - touch other.txt
+    - ls -la
+  rules:
+    - exists:
+        - example.txt

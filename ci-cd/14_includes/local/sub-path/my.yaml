@@ -1,0 +1,5 @@
+my_included_job:
+  stage: first stage
+  image: alpine:latest
+  script:
+    - ls -la

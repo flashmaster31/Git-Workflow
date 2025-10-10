@@ -1,0 +1,13 @@
+stages:
+  - trigger_child
+
+trigger_child_pipeline:
+  stage: trigger_child
+  trigger:
+    project: group/project-b
+    branch: main
+    strategy: depend
+  rules:
+    - if: '$CI_COMMIT_TAG'   # Nur bei Tag-Erstellung
+      when: always
+    - when: never

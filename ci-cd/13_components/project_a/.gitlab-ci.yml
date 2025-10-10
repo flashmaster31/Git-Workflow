@@ -1,0 +1,4 @@
+include:
+  - component: 'DOMAIN_OF_GITLAB/PROJECT_GROUP/PROJECT_NAME/FILE_NAME_OF_COMPONENT@GIT_TAG'
+    inputs:
+      stage: build
