@@ -1,0 +1,7 @@
+include:
+  - local: main.yml
+    rules:
+      - if: '$CI_COMMIT_BRANCH == "main"'
+  - local: develop.yml
+    rules:
+      - if: '$CI_COMMIT_BRANCH == "develop"'

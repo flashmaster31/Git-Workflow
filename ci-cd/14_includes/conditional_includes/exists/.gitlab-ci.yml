@@ -1,0 +1,9 @@
+include:
+  - local: main.yml
+    rules:
+      - exists:
+        - /config/main.yml
+  - local: develop.yml
+    rules:
+      - exists:
+        - /config/develop.yml

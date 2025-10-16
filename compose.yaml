@@ -11,7 +11,7 @@ services:
         nginx['listen_port'] = 80
         nginx['listen_https'] = false
         gitlab_rails['smtp_enable'] = false
-        registry_nginx['enable'] = true
+        registry_nginx['enable'] = false
         gitlab_rails['registry_enabled'] = false
         gitlab_rails['listen_https'] = false
     volumes:
