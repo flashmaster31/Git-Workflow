@@ -11,6 +11,21 @@ docker compose up -d
 Nach dem du den Compose Stack erfolgreich hochgefahren hast, prüfe ob das Gitlab nun erreichbar ist. 
 > Achtung! Die Gitlab Instanz ist nicht direkt erreichbar. Diese benötigt ein bisschen Zeit zum starten.
 
+## Hosts Datei anpassen
+
+Die Datei muss mit Administrator Rechten geöffnet werden, sonst hat dies keine Auswirkung!
+
+Unter Windows
+> C:\Windows\System32\drivers\etc\hosts
+
+Unter Unix
+> /etc/hosts
+
+Hier entsprechend folgende Zeile hinzufügen:
+```ini
+127.0.0.1 my-local-gitlab.local
+```
+
 Rufe hierzu folgende Domain im Browser auf:
 http://my-local-gitlab.local
 
@@ -51,3 +66,8 @@ docker compose stop runner && docker compose up -d
 ```
 
 Nun sind wir "ready to go"
+
+
+
+@TODO 
+CI / CD : References, Conditional Includes 
