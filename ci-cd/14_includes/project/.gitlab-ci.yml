@@ -1,19 +1,10 @@
-stages:
-  - first stage
-  - second stage
-
-my_first_job:
-  image: alpine:latest
-  stage: first stage
-  before_script:
-    - touch test.txt
-  script:
-    - ls -la
-
-my_second_job:
-  image: alpine:latest
-  stage: second stage
-  before_script:
-    - touch test.txt
-  script:
-    - ls -la
+include:
+  - project: 'my-group/my-project'
+    ref: main                                      # Git branch
+    file: '/templates/.gitlab-ci-template.yml'
+  - project: 'my-group/my-project'
+    ref: v1.0.0                                    # Git Tag
+    file: '/templates/.gitlab-ci-template.yml'
+  - project: 'my-group/my-project'
+    ref: 787123b47f14b552955ca2786bc9542ae66fee5b  # Git SHA
+    file: '/templates/.gitlab-ci-template.yml'
