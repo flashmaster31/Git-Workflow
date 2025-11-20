@@ -4,7 +4,7 @@ scan_image:
     entrypoint: [""]
   stage: security
   script:
-    - trivy image --input image.tar
+    - trivy image --input image.tar --exit-code 1
   dependencies:
     - container_pre_build
   allow_failure: false
