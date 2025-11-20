@@ -14,9 +14,9 @@ services:
         gitlab_rails['registry_enabled'] = false
         gitlab_rails['listen_https'] = false
     volumes:
-      - './gitlab-data/config:/etc/gitlab'
-      - './gitlab-data/data:/var/opt/gitlab'
-      - './gitlab-data/logs:/var/logs/gitlab'
+      - 'gitlab-data-config:/etc/gitlab'
+      - 'gitlab-data-data:/var/opt/gitlab'
+      - 'gitlab-data-logs:/var/logs/gitlab'
       - './gitlab-backups/backup:/var/opt/gitlab/backups'
       - './trusted-certs:/etc/gitlab/trusted-certs'
       - './registry-certs:/etc/gitlab/registry-certs'
@@ -41,3 +41,7 @@ services:
 networks:
   gitlab_internal:
     driver: bridge
+volumes:
+  gitlab-data-logs:
+  gitlab-data-data:
+  gitlab-data-config:
