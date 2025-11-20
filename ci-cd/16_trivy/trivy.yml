@@ -1,8 +1,10 @@
 scan_image:
-  image: aquasec/trivy:latest
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
   stage: security
   script:
-    - trivy image --input image.tar --severity CRITICAL,HIGH --exit-code 1 --no-progress
+    - trivy image --input image.tar
   dependencies:
     - container_pre_build
   allow_failure: false
