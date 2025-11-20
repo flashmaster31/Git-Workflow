@@ -21,7 +21,7 @@ shutdown_timeout = 0
   [runners.docker]
     tls_verify = false
     image = "ruby:3.3"
-    privileged = false
+    privileged = true
     disable_entrypoint_overwrite = false
     oom_kill_disable = false
     disable_cache = false
