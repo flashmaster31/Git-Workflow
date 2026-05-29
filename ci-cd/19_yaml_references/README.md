@@ -1,7 +1,7 @@
 ```yaml
 .default_template: &default_template
   image: node:20
-  before_script:
+  script:
     - npm ci
 
 build:

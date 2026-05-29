@@ -8,10 +8,11 @@ my_first_job:
   script:
     - ls -la
     - touch test.txt
+  allow_failure: true
 
 my_second_job:
   image: alpine:latest
-  stage: second stage
+  stage: first stage
   dependencies:
     - my_first_job
   script:

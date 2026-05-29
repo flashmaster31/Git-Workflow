@@ -16,3 +16,5 @@ my_second_job:
   rules:
     - changes:
         - example.txt
+    - exists:
+        - README.md

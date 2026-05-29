@@ -1,0 +1,53 @@
+variables:
+  URL: "gitlab-training.mceikens.de:5000"
+  IMAGE_NAME: "${URL}/${CI_PROJECT_PATH}:${CI_COMMIT_TAG}"
+  STORAGE_DRIVER: "vfs"
+  BUILDAH_ISOLATION: "chroot"
+
+pre_container_build:
+  image: quay.io/containers/buildah:latest
+  stage: pre_build
+  allow_failure: false
+  script:
+    - buildah bud -t pre_build_image -f ./Dockerfile
+    - buildah images
+    - buildah push pre_build_image docker-archive:image.tar
+  artifacts:
+    paths:
+      - image.tar
+    expire_in: 1 hour
+  when: always
+
+trivy:
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [ "" ]
+  stage: cve
+  when: always
+  variables:
+    GIT_STRATEGY: none
+    TRIVY_NO_PROGRESS: "true"
+  script:
+    - trivy image --input image.tar --severity CRITICAL,HIGH --exit-code 1 --no-progress --scanners vuln
+  dependencies:
+    - pre_container_build
+  cache:
+    paths:
+      - .trivycache/
+
+build:
+  stage: build
+  image: quay.io/containers/buildah:latest
+  before_script:
+    - buildah login --tls-verify=false -u "${CI_REGISTRY_USER}" -p "${CI_JOB_TOKEN}" https://${URL}
+  script:
+    - MY_IMAGE_LC=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')
+    - buildah bud --storage-driver "${STORAGE_DRIVER}" --isolation "${BUILDAH_ISOLATION}" -t "${MY_IMAGE_LC}" -f ./Dockerfile .
+    - buildah push --storage-driver "${STORAGE_DRIVER}" --tls-verify=false "${MY_IMAGE_LC}"
+  allow_failure: false
+  manual: true
+  rules:
+    - if: $CI_COMMIT_TAG
+## Alternative Schreibweise für diese Bedingung
+# only:
+#   - tags

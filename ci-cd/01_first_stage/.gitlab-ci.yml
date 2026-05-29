@@ -6,3 +6,7 @@ my_first_job:
   stage: first stage
   script:
     - ls -la
+    - touch text.txt
+    - cat text.txt
+
+https://gitlab-training.mceikens.de

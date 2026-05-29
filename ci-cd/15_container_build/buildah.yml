@@ -1,4 +1,4 @@
-container_prod_build:
+container_build:
   stage: build
   image: quay.io/containers/buildah:latest
   before_script:
@@ -7,9 +7,6 @@ container_prod_build:
   script:
     - buildah bud -t $IMAGE_NAME .
     - buildah push $IMAGE_NAME
-  dependencies:
-    - container_pre_build
-    - scan_image
   allow_failure: false
   only:
     - tags

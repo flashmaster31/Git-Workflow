@@ -1,4 +1,12 @@
 include:
   - component: 'DOMAIN_OF_GITLAB/PROJECT_GROUP/PROJECT_NAME/FILE_NAME_OF_COMPONENT@GIT_TAG'
     inputs:
-      stage: build
+      stage: prod
+      ansible:
+        user: johndoe
+  - component: '/training/training-issues/components/buildah.yaml'
+    rules:
+      - exists:
+          - Dockerfile
+    inputs:
+      repo: docker.io

@@ -1,4 +1,4 @@
 include:
-  - template: Auto-DevOps.gitlab-ci.yml
+    - template: Auto-DevOps.gitlab-ci.yml
 
 # https://docs.gitlab.com/administration/settings/instance_template_repository/

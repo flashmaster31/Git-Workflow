@@ -1,13 +1,18 @@
 stages:
   - first stage
 
+variables:
+  MEIN_ANSIBLE_USER: ansible-$CI_COMMIT_BRANCH
+
 my_first_job:
   image: alpine:latest
   stage: first stage
+  variables:
+    ab: cd
   script:
-    - echo $EXAMPLE_VAR
-    - echo $EXAMPLE_VAR > pipe.txt
-    - cat pipe.txt
-    - echo $EXAMPLE_VAR_2 >> pipe.txt
-    - cat pipe.txt
+    - echo $MEIN_ANSIBLE_USER >> meine-sicheren-secrets.txt
     - export -p
+  artifacts:
+    name: my_artifact
+    paths:
+      - meine-sicheren-secrets.txt

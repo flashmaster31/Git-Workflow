@@ -12,7 +12,7 @@ push_only:
     - ls -la
   cache:
     untracked: true
-    key: cache-training
+    key: cache-training-${CI_COMMIT_SHA}
     unprotect: false
     policy: push
 

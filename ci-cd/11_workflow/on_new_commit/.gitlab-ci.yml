@@ -1,7 +1,6 @@
 workflow:
   auto_cancel:
     on_job_failure: all
-
 stages:
   - first stage
   - second stage

@@ -2,9 +2,13 @@ spec:
   inputs:
     stage:
       default: build
+    ansible:
+      user:
 ---
 build_component:
   stage: $[[ inputs.stage ]]
   image: alpine:latest
   script:
     - echo "Building project"
+
+$[[ inputs.ansible.user ]]

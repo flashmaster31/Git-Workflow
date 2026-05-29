@@ -8,3 +8,7 @@ include:
   - project: 'my-group/my-project'
     ref: 787123b47f14b552955ca2786bc9542ae66fee5b  # Git SHA
     file: '/templates/.gitlab-ci-template.yml'
+
+  - project: 'training/hello-world'
+    ref: main
+    file: 'my-file.yaml'
